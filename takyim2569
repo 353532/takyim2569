@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบรายงานผลการนิเทศการสอนรายบุคคล 2569 — โรงเรียนประสานวิทยามูลนิธิ</title>
+  <link rel="icon" type="image/png" href="./logo.png">
+
+  <!-- Google Fonts: Sarabun (ไทย) + Scheherazade New (ยาวี/อาหรับ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS, Chart.js & Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: { 850: '#064e3b', 900: '#043927', 950: '#022c22' },
+            gold: { 100: '#fdf8e6', 200: '#f3e2b3', 400: '#d4af37', 500: '#b8911f', 600: '#947214' }
+          },
+          fontFamily: {
+            thai: ['Sarabun', 'sans-serif'],
+            jawi: ['"Scheherazade New"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --emerald-deep: #032e23;
+      --emerald-mid: #064e3b;
+      --gold-main: #c8a24b;
+      --gold-soft: #f3e2b3;
+      --ivory-bg: #faf8f3;
+    }
+
+    body {
+      background-color: var(--ivory-bg);
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23064e3b' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .islamic-header {
+      background:
+        url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpolygon points='36,6 44,28 66,36 44,44 36,66 28,44 6,36 28,28'/%3E%3Crect x='23' y='23' width='26' height='26' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #022c22 0%, #064e3b 52%, #043927 100%);
+      position: relative;
+    }
+
+    .islamic-gold-trim {
+      height: 4px;
+      background: linear-gradient(90deg, #8c6a1f 0%, #e5c675 28%, #fff1c2 50%, #e5c675 72%, #8c6a1f 100%);
+    }
+
+    .emblem-ring {
+      background: radial-gradient(circle, #ffffff 68%, #f8f2e2 100%);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.85), 0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .calligraphy-gold-blend {
+      filter: grayscale(100%) contrast(320%) invert(100%) sepia(55%) saturate(260%) hue-rotate(6deg) brightness(1.06);
+      mix-blend-mode: screen;
+      user-select: none;
+    }
+
+    .islamic-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e6dfd0;
+      box-shadow: 0 4px 16px -4px rgba(6, 78, 59, 0.06);
+    }
+
+    .islamic-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #b8911f;
+    }
+    .islamic-divider::before,
+    .islamic-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+
+    .font-jawi {
+      font-family: 'Scheherazade New', serif !important;
+      line-height: 1.85;
+      letter-spacing: 0;
+    }
+
+    .feedback-line {
+      unicode-bidi: plaintext;
+      word-break: break-word;
+    }
+    .feedback-line-jawi {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.35rem;
+      line-height: 2;
+      direction: rtl;
+      text-align: right;
+    }
+    .feedback-line-thai {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      direction: ltr;
+      text-align: left;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f3efe6; }
+    ::-webkit-scrollbar-thumb { background: #a89f8d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #065f46; }
+
+    .print-only { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm 14mm; }
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .a4-sheet { width: 100%; font-family: 'Sarabun', sans-serif; color: #111827; }
+      .a4-brand-banner {
+        display: flex; align-items: center; justify-content: center; gap: 14px;
+        padding-bottom: 8px; border-bottom: 2px solid #064e3b; margin-bottom: 8px;
+      }
+      .a4-logo { width: 58px; height: 58px; object-fit: contain; }
+      .a4-calligraphy { height: 44px; object-fit: contain; mix-blend-mode: multiply; }
+      .a4-header-jawi {
+        font-family: 'Scheherazade New', serif; font-size: 19pt; font-weight: 700;
+        text-align: center; line-height: 1.45;
+      }
+      .a4-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10pt; }
+      .a4-table th, .a4-table td { border: 1px solid #334155; padding: 4px 7px; }
+      .a4-table th { background-color: #ecfdf5 !important; font-weight: 700; }
+      .a4-jawi-cell {
+        font-family: 'Scheherazade New', serif; font-size: 13pt;
+        direction: rtl; text-align: right; line-height: 1.6;
+      }
+      .a4-sig-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+        margin-top: 22px; text-align: center; page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 font-thai min-h-screen flex flex-col">
+
+  <!-- Global Loading Overlay -->
+  <div id="loadingOverlay" class="fixed inset-0 bg-emerald-950/65 backdrop-blur-sm z-50 flex items-center justify-center no-print">
+    <div class="bg-white rounded-2xl p-6 shadow-2xl flex flex-col items-center gap-3 max-w-xs w-full mx-4 border-t-4 border-gold-400">
+      <div class="w-12 h-12 border-4 border-gold-200 border-t-emerald-800 rounded-full animate-spin"></div>
+      <p id="loadingText" class="text-emerald-900 font-semibold text-center">กำลังเชื่อมต่อข้อมูลนิเทศ...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden no-print">
+    <div id="toastInner" class="px-5 py-3 rounded-xl shadow-lg text-white font-medium flex items-center gap-3"></div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- ISLAMIC MODERN HEADER                                               -->
+  <!-- =================================================================== -->
+  <header class="islamic-header text-white shadow-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+
+        <!-- Brand Left: School Logo + Arabic Calligraphy + Title -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div class="emblem-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 flex items-center justify-center shrink-0 overflow-hidden">
+            <img id="headerLogoImg" src="" alt="ตราโรงเรียนประสานวิทยามูลนิธิ" class="hidden w-full h-full object-contain rounded-full">
+            <i id="headerLogoFallback" class="fa-solid fa-mosque text-emerald-800 text-2xl"></i>
+          </div>
+
+          <div class="flex flex-col items-center sm:items-start">
+            <div class="flex items-center justify-center sm:justify-start min-h-[38px]">
+              <img id="headerCalligraphyImg" src="" alt="معهد الثقافة الإسلامية" class="hidden h-11 sm:h-12 w-auto object-contain calligraphy-gold-blend">
+              <div id="headerCalligraphyFallback" dir="rtl" class="font-jawi text-2xl sm:text-3xl font-bold text-gold-200 leading-none tracking-wide">
+                مَعْهَدُ الثَّقَافَةِ الإِسْلَامِيَّة
+              </div>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold text-white tracking-wide leading-tight mt-0.5">
+              ระบบรายงานผลการนิเทศการสอนรายบุคคล
+            </h1>
+            <p id="headerSchoolName" class="text-xs sm:text-sm text-gold-200/90 font-medium">
+              โรงเรียนประสานวิทยามูลนิธิ อ.ยะรัง จ.ปัตตานี • ฝ่ายวิชาการ ปีการศึกษา 2569
+            </p>
+          </div>
+        </div>
+
+        <!-- Navigation Pills -->
+        <div class="flex items-center gap-2 bg-emerald-950/45 p-1.5 rounded-2xl border border-gold-400/35 backdrop-blur-sm">
+          <button id="btnNavTeacher" onclick="switchPortal('teacher')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-gold-400 to-gold-500 text-emerald-950 shadow transition">
+            <i class="fa-solid fa-user-tie mr-1.5"></i>รายงานรายบุคคล
+          </button>
+          <button id="btnNavAdmin" onclick="switchPortal('admin')" class="px-4 py-2 rounded-xl text-sm font-semibold text-gold-100 hover:bg-white/10 transition">
+            <i class="fa-solid fa-shield-halved mr-1.5"></i>แอดมินฝ่ายวิชาการ
+          </button>
+          <button id="btnAdminLogout" onclick="handleAdminLogout()" class="hidden px-3 py-2 rounded-xl text-sm font-semibold bg-rose-600/90 hover:bg-rose-700 text-white transition" title="ออกจากระบบแอดมิน">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+    <div class="islamic-gold-trim"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+
+    <!-- =================================================================== -->
+    <!-- PORTAL 1: หน้ารายงานนิเทศรายบุคคล (สำหรับครู)                         -->
+    <!-- =================================================================== -->
+    <section id="teacherPortal" class="space-y-6">
+
+      <!-- Search Card -->
+      <div class="islamic-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-emerald-800">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex-1 relative">
+            <label class="block text-sm font-semibold text-emerald-900 mb-1.5">
+              <i class="fa-solid fa-magnifying-glass mr-1.5 text-gold-500"></i>
+              ค้นหาชื่อครูผู้รับการนิเทศ (รองรับภาษายาวี / อาหรับ)
+            </label>
+            <div class="relative">
+              <input id="teacherSearchInput" type="text" dir="auto" autocomplete="off"
+                placeholder="พิมพ์ชื่อครู เช่น رقية หรือ ذكيه หรือเลือกจากรายการ..."
+                class="w-full px-4 py-3 rounded-xl border border-amber-200/90 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none font-jawi text-xl bg-amber-50/30 focus:bg-white transition">
+              <button onclick="clearTeacherSearch()" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm px-2">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div id="teacherAutocomplete" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white border border-amber-200 rounded-xl shadow-xl max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-emerald-900/70 bg-amber-50/70 px-3 py-2 rounded-xl border border-amber-200/70">
+            <i class="fa-regular fa-clock text-gold-500"></i>
+            <span>อัปเดตล่าสุด: <strong id="teacherLastSync">-</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="teacherEmptyState" class="islamic-card rounded-2xl border-dashed border-2 border-gold-400/50 p-12 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-900/10 border border-gold-400/60 text-emerald-800 flex items-center justify-center text-2xl mb-4">
+          <i class="fa-solid fa-book-quran"></i>
+        </div>
+        <p dir="rtl" class="font-jawi text-2xl text-emerald-900 font-bold mb-1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <div class="islamic-divider max-w-xs mx-auto my-2"><i class="fa-solid fa-star-and-crescent text-xs"></i></div>
+        <h2 class="text-lg font-bold text-emerald-950">เลือกชื่อครูเพื่อดูรายงานผลการนิเทศรายบุคคล</h2>
+        <p class="text-sm text-slate-600 mt-1">แสดงกราฟวิเคราะห์ 6 ด้าน เปรียบเทียบพัฒนาการรายรอบ และพิมพ์เอกสาร A4 (PDF) อย่างเป็นทางการ</p>
+      </div>
+
+      <!-- PIN Modal for Teacher -->
+      <div id="teacherPinModal" class="hidden fixed inset-0 bg-emerald-950/60 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border-t-4 border-gold-400">
+          <h3 class="text-lg font-bold text-emerald-900 mb-1">ยืนยันตัวตนด้วยรหัส PIN</h3>
+          <p class="text-sm text-slate-600 mb-4">กรุณากรอกรหัส PIN ประจำตัวของ <span id="pinTeacherName" class="font-jawi text-lg font-bold text-emerald-800"></span></p>
+          <input id="teacherPinInput" type="password" maxlength="10" placeholder="กรอกรหัส PIN (ค่าเริ่มต้น 1234)"
+            onkeydown="if(event.key==='Enter') submitTeacherPin()"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-700 outline-none text-center text-lg tracking-widest mb-3">
+          <p id="pinErrorMsg" class="text-xs text-rose-600 mb-3 hidden"></p>
+          <div class="flex justify-end gap-2">
+            <button onclick="closePinModal()" class="px-4 py-2 rounded-lg text-sm bg-slate-100 hover:bg-slate-200 text-slate-700">ยกเลิก</button>
+            <button onclick="submitTeacherPin()" class="px-4 py-2 rounded-lg text-sm bg-emerald-800 hover:bg-emerald-900 text-white font-semibold">ยืนยัน</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Report Content -->
+      <div id="teacherReportArea" class="hidden space-y-6">
+
+        <!-- Summary KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="islamic-card rounded-2xl p-5 border-l-4 border-l-emerald-800">
+            <p class="text-xs font-semibold text-slate-500 uppercase">ครูผู้รับการนิเทศ</p>
+            <p id="kpiTeacherName" dir="auto" class="font-jawi text-2xl font-bold text-emerald-950 mt-1 leading-snug">-</p>
+          </div>
+          <div class="islamic-card rounded-2xl p-5 border-l-4 border-l-teal-700">
+            <p class="text-xs font-semibold text-slate-500 uppercase">จำนวนครั้งที่ได้รับการนิเทศ</p>
+            <p class="text-2xl font-bold text-slate-800 mt-1"><span id="kpiTeacherRounds">0</span> <span class="text-sm font-normal text-slate-500">ครั้ง</span></p>
+          </div>
+          <div class="islamic-card rounded-2xl p-5 border-l-4 border-l-gold-500">
+            <p class="text-xs font-semibold text-slate-500 uppercase">คะแนนเฉลี่ยรวมทุกครั้ง</p>
+            <p class="text-2xl font-bold text-emerald-800 mt-1"><span id="kpiTeacherAvg">0.00</span> <span class="text-sm font-normal text-slate-500">/ 5.00</span></p>
+          </div>
+          <div class="islamic-card rounded-2xl p-5 border-l-4 border-l-emerald-600">
+            <p class="text-xs font-semibold text-slate-500 uppercase">ระดับคุณภาพล่าสุด</p>
+            <p id="kpiTeacherQuality" dir="auto" class="font-jawi text-2xl font-bold text-emerald-800 mt-1">-</p>
+          </div>
+        </div>
+
+        <!-- Round Switcher & Actions Bar -->
+        <div class="islamic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="roundTabsContainer" class="flex flex-wrap items-center gap-2"></div>
+          <div class="flex items-center gap-2">
+            <button id="btnCompareRounds" onclick="toggleCompareMode()" class="hidden px-4 py-2 rounded-xl text-sm font-semibold bg-gold-100 hover:bg-gold-200/70 text-emerald-950 border border-gold-400/70 transition">
+              <i class="fa-solid fa-code-compare mr-1.5 text-gold-600"></i>เปรียบเทียบพัฒนาการ
+            </button>
+            <button onclick="printIndividualReport()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-800 hover:bg-emerald-900 text-white shadow transition border border-gold-400/40">
+              <i class="fa-solid fa-print mr-1.5 text-gold-200"></i>พิมพ์รายงาน / PDF (A4)
+            </button>
+          </div>
+        </div>
+
+        <!-- Single Round View -->
+        <div id="singleRoundView" class="space-y-6">
+          <div class="bg-emerald-900/5 border border-emerald-800/20 rounded-2xl p-4 grid grid-cols-2 md:grid-cols-5 gap-3 text-sm">
+            <div><span class="text-slate-500 block text-xs">วันที่นิเทศ</span><strong id="metaDate" class="text-slate-800">-</strong></div>
+            <div><span class="text-slate-500 block text-xs">ชั้นเรียน (كلس)</span><strong id="metaClass" class="text-slate-800">-</strong></div>
+            <div><span class="text-slate-500 block text-xs">รายวิชา (مادة)</span><strong id="metaSubject" dir="auto" class="font-jawi text-lg text-emerald-900">-</strong></div>
+            <div><span class="text-slate-500 block text-xs">คาบที่ (حصة)</span><strong id="metaPeriod" class="text-slate-800">-</strong></div>
+            <div><span class="text-slate-500 block text-xs">ผู้นิเทศ (فنتقييم)</span><strong id="metaEvaluator" dir="auto" class="font-jawi text-lg text-emerald-900">-</strong></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 islamic-card rounded-2xl p-5 flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-emerald-900"><i class="fa-solid fa-chart-pie mr-1.5 text-gold-500"></i>แผนภูมิคะแนน 6 ด้าน</h3>
+                <select id="teacherChartType" onchange="renderTeacherChart()" class="text-xs border border-amber-200 rounded-lg px-2 py-1 bg-amber-50/40">
+                  <option value="radar">กราฟเรดาร์ (Radar)</option>
+                  <option value="bar">กราฟแท่ง (Bar)</option>
+                </select>
+              </div>
+              <div class="relative flex-1 min-h-[280px]">
+                <canvas id="teacherDomainChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 islamic-card rounded-2xl p-5 overflow-hidden">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-emerald-900"><i class="fa-solid fa-list-check mr-1.5 text-gold-500"></i>รายละเอียดคะแนน 10 ตัวชี้วัด</h3>
+                <span class="text-sm font-bold text-emerald-900 bg-gold-100 border border-gold-400/60 px-3 py-1 rounded-full">
+                  รวม <span id="roundTotalScore">0</span> / 50 (เฉลี่ย <span id="roundAvgScore">0.0</span>)
+                </span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm border-collapse">
+                  <thead>
+                    <tr class="bg-emerald-900 text-gold-100">
+                      <th class="py-2.5 px-3 text-center w-14 rounded-tl-lg">ข้อ</th>
+                      <th class="py-2.5 px-3 text-left">ตัวชี้วัด (ไทย / ยาวี)</th>
+                      <th class="py-2.5 px-3 text-center w-24 rounded-tr-lg">คะแนน (5)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="indicatorTableBody" class="divide-y divide-slate-200"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="islamic-card rounded-2xl p-6 border-t-4 border-t-gold-400">
+            <h3 class="font-bold text-emerald-900 mb-3 flex items-center justify-between">
+              <span><i class="fa-solid fa-comments mr-2 text-gold-500"></i>ข้อเสนอแนะและจุดเด่นจากผู้นิเทศ</span>
+              <span class="font-jawi text-xl text-emerald-800">فڠوشوران</span>
+            </h3>
+            <div id="roundFeedbackBox" class="bg-gold-100/50 border border-gold-400/40 rounded-xl p-5 space-y-2 min-h-[90px]"></div>
+          </div>
+        </div>
+
+        <!-- Comparison View -->
+        <div id="compareRoundsView" class="hidden space-y-6">
+          <div class="islamic-card rounded-2xl p-6">
+            <h3 class="font-bold text-emerald-900 text-lg mb-4">
+              <i class="fa-solid fa-chart-line mr-2 text-gold-500"></i>เปรียบเทียบพัฒนาการผลการนิเทศระหว่างรอบ
+            </h3>
+            <div class="h-80"><canvas id="teacherCompareChart"></canvas></div>
+          </div>
+
+          <div class="islamic-card rounded-2xl p-6 overflow-x-auto">
+            <h3 class="font-bold text-emerald-900 mb-3">ตารางเปรียบเทียบคะแนนรายตัวชี้วัด</h3>
+            <table class="w-full text-sm border-collapse">
+              <thead id="compareTableHead" class="bg-emerald-900 text-gold-100"></thead>
+              <tbody id="compareTableBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PORTAL 2: หน้าแอดมินฝ่ายวิชาการ                                       -->
+    <!-- =================================================================== -->
+    <section id="adminPortal" class="hidden space-y-6">
+
+      <!-- Admin Login View -->
+      <div id="adminLoginBox" class="max-w-md mx-auto islamic-card rounded-2xl p-8 my-8 border-t-4 border-t-gold-400">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-900 text-gold-200 flex items-center justify-center text-2xl mb-3 shadow-md border border-gold-400/50">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h2 class="text-xl font-bold text-emerald-950">เข้าสู่ระบบแอดมินฝ่ายวิชาการ</h2>
+          <p class="text-xs text-slate-500 mt-1">สำหรับผู้บริหารและคณะกรรมการนิเทศการสอน</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">ชื่อผู้ใช้ (Username)</label>
+            <input id="adminUserInput" type="text" required placeholder="admin"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-700 outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+            <input id="adminPassInput" type="password" required placeholder="••••••••"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-700 outline-none">
+          </div>
+          <p id="adminLoginError" class="text-xs text-rose-600 hidden"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-gold-100 font-bold shadow transition border border-gold-400/40">
+            <i class="fa-solid fa-right-to-bracket mr-1.5"></i>เข้าสู่ระบบ
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="adminDashboardContent" class="hidden space-y-6">
+
+        <!-- Admin Sub-Navigation Bar -->
+        <div class="islamic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchAdminTab('overview')" id="tabBtnOverview" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-900 text-gold-100">
+              <i class="fa-solid fa-chart-column mr-1.5"></i>ภาพรวมและตาราง
+            </button>
+            <button onclick="switchAdminTab('audit')" id="tabBtnAudit" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <i class="fa-solid fa-stethoscope mr-1.5"></i>ตรวจสอบข้อมูล <span id="auditBadge" class="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-amber-500 text-white hidden">0</span>
+            </button>
+            <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <i class="fa-solid fa-sliders mr-1.5"></i>ตั้งค่าระบบ / โลโก้ / PIN
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="handleSyncSheets()" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition">
+              <i class="fa-solid fa-arrows-rotate mr-1.5"></i>ซิงก์ข้อมูลล่าสุด
+            </button>
+            <button onclick="exportFilteredCSV()" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition">
+              <i class="fa-solid fa-file-excel mr-1.5"></i>Export CSV
+            </button>
+            <button onclick="printExecutiveSummary()" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-950 hover:bg-emerald-900 text-gold-200 shadow-sm transition border border-gold-400/40">
+              <i class="fa-solid fa-print mr-1.5"></i>พิมพ์สรุปผู้บริหาร
+            </button>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 1: OVERVIEW -->
+        <div id="adminTabOverview" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="islamic-card rounded-2xl p-5 border-t-4 border-t-emerald-800">
+              <p class="text-xs font-semibold text-slate-500">จำนวนครูที่รับการนิเทศ</p>
+              <p class="text-3xl font-bold text-emerald-950 mt-1"><span id="admKpiTeachers">0</span> <span class="text-sm font-normal text-slate-500">คน</span></p>
+              <p id="admKpiRoundsStatus" class="text-xs text-emerald-700 mt-1">-</p>
+            </div>
+            <div class="islamic-card rounded-2xl p-5 border-t-4 border-t-teal-700">
+              <p class="text-xs font-semibold text-slate-500">จำนวนครั้งนิเทศสะสม</p>
+              <p class="text-3xl font-bold text-teal-800 mt-1"><span id="admKpiTotalRecords">0</span> <span class="text-sm font-normal text-slate-500">ครั้ง</span></p>
+              <p class="text-xs text-slate-500 mt-1">ซิงก์ล่าสุด: <span id="admLastSync">-</span></p>
+            </div>
+            <div class="islamic-card rounded-2xl p-5 border-t-4 border-t-gold-500">
+              <p class="text-xs font-semibold text-slate-500">คะแนนเฉลี่ยทั้งโรงเรียน</p>
+              <p class="text-3xl font-bold text-gold-600 mt-1"><span id="admKpiAvg">0.00</span> <span class="text-sm font-normal text-slate-500">/ 5.00</span></p>
+              <p id="admKpiWeakest" class="text-xs text-rose-600 mt-1">-</p>
+            </div>
+            <div class="islamic-card rounded-2xl p-5 border-t-4 border-t-emerald-600">
+              <p class="text-xs font-semibold text-slate-500">ระดับดีเยี่ยม (ممتاز)</p>
+              <p class="text-3xl font-bold text-emerald-800 mt-1"><span id="admKpiExcellentPct">0</span>%</p>
+              <p id="admKpiExcellentCount" class="text-xs text-slate-500 mt-1">-</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 islamic-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-emerald-900">วิเคราะห์คะแนนเฉลี่ยทั้งโรงเรียน</h3>
+                <select id="adminChartMode" onchange="renderAdminCharts()" class="text-xs border border-amber-200 rounded-lg px-2.5 py-1 bg-amber-50/40">
+                  <option value="domains">แยกตาม 6 ด้านหลัก</option>
+                  <option value="indicators">แยกตาม 10 ตัวชี้วัดย่อย</option>
+                </select>
+              </div>
+              <div class="h-72"><canvas id="adminBarChart"></canvas></div>
+            </div>
+            <div class="lg:col-span-4 islamic-card rounded-2xl p-5">
+              <h3 class="font-bold text-emerald-900 mb-3">สัดส่วนระดับคุณภาพ</h3>
+              <div class="h-72 flex items-center justify-center"><canvas id="adminQualityChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="islamic-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-emerald-900 text-base">
+                <i class="fa-solid fa-table mr-1.5 text-gold-500"></i>ตารางข้อมูลผลการนิเทศทั้งหมด (<span id="filteredCount">0</span> รายการ)
+              </h3>
+              <button onclick="resetAdminFilters()" class="text-xs text-rose-600 hover:underline">ล้างตัวกรองทั้งหมด</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-amber-50/40 p-4 rounded-xl border border-amber-200/70">
+              <input id="fltTeacher" oninput="applyAdminFilters()" type="text" dir="auto" placeholder="ค้นหาชื่อครู..." class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-jawi text-base">
+              <select id="fltSubject" onchange="applyAdminFilters()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"><option value="">ทุกรายวิชา (مادة)</option></select>
+              <select id="fltClass" onchange="applyAdminFilters()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"><option value="">ทุกชั้นเรียน (كلس)</option></select>
+              <select id="fltEvaluator" onchange="applyAdminFilters()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"><option value="">ผู้นิเทศทั้งหมด (فنتقييم)</option></select>
+              <select id="fltQuality" onchange="applyAdminFilters()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"><option value="">ทุกระดับคุณภาพ</option></select>
+              <select id="fltStatus" onchange="applyAdminFilters()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="">สถานะจำนวนรอบทั้งหมด</option>
+                <option value="2plus">นิเทศครบ 2 รอบขึ้นไป</option>
+                <option value="1only">นิเทศแล้ว 1 รอบ</option>
+              </select>
+              <input id="fltDateFrom" onchange="applyAdminFilters()" type="text" placeholder="วันที่เริ่ม (เช่น 2569/8/1)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              <input id="fltDateTo" onchange="applyAdminFilters()" type="text" placeholder="ถึงวันที่ (เช่น 2569/9/30)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse">
+                <thead>
+                  <tr class="bg-emerald-900 text-gold-100 text-left">
+                    <th class="py-3 px-3">ชื่อครูผู้รับการนิเทศ</th>
+                    <th class="py-3 px-2 text-center">รอบ</th>
+                    <th class="py-3 px-2">วันที่</th>
+                    <th class="py-3 px-2">วิชา / ชั้น</th>
+                    <th class="py-3 px-2">ผู้นิเทศ</th>
+                    <th class="py-3 px-2 text-center">รวม/เฉลี่ย</th>
+                    <th class="py-3 px-2 text-center">คุณภาพ</th>
+                    <th class="py-3 px-3 text-center">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMasterTableBody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+            <div id="adminTablePagination" class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-600"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 2: AUDIT -->
+        <div id="adminTabAudit" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="islamic-card rounded-2xl p-5 space-y-4">
+              <h3 class="font-bold text-amber-800"><i class="fa-solid fa-people-arrows mr-2"></i>ชื่อครูที่สะกดคล้ายกัน (แนะนำให้รวมชื่อ)</h3>
+              <div id="auditSimilarList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+              <hr class="border-slate-200">
+              <h4 class="font-bold text-emerald-900 text-sm">เพิ่มการจับคู่รวมชื่อครูด้วยตนเอง (Teacher Name Mapping)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="mapRawInput" type="text" dir="auto" placeholder="ชื่อเดิมในชีต" class="px-3 py-2 rounded-lg border border-slate-300 font-jawi text-base">
+                <input id="mapCanonicalInput" type="text" dir="auto" placeholder="ชื่อมาตรฐานที่ต้องการใช้" class="px-3 py-2 rounded-lg border border-slate-300 font-jawi text-base">
+              </div>
+              <button onclick="handleSaveNameMapping()" class="px-4 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold">
+                <i class="fa-solid fa-link mr-1"></i>บันทึกและซิงก์ใหม่
+              </button>
+              <div class="mt-3">
+                <p class="text-xs font-semibold text-slate-500 mb-2">รายการรวมชื่อที่ใช้งานอยู่:</p>
+                <div id="activeMappingsList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="islamic-card rounded-2xl p-5">
+                <h3 class="font-bold text-rose-700 mb-3"><i class="fa-solid fa-clone mr-2"></i>แท็บที่พบข้อมูลซ้ำกัน</h3>
+                <div id="auditDuplicateList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+              </div>
+              <div class="islamic-card rounded-2xl p-5">
+                <h3 class="font-bold text-slate-800 mb-3"><i class="fa-solid fa-triangle-exclamation mr-2 text-amber-500"></i>แท็บที่ข้อมูลไม่ครบถ้วน</h3>
+                <div id="auditIncompleteList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 3: SETTINGS, HEADER IMAGES & PIN -->
+        <div id="adminTabSettings" class="hidden space-y-6">
+
+          <!-- Header Brand Images Upload Card -->
+          <div class="islamic-card rounded-2xl p-6 border-t-4 border-t-gold-400">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/70 pb-3 mb-4">
+              <div>
+                <h3 class="font-bold text-emerald-950 text-base"><i class="fa-solid fa-image mr-2 text-gold-500"></i>ตั้งค่าภาพ Header (ตราโรงเรียน & อักษรวิจิตรอาหรับ)</h3>
+                <p class="text-xs text-slate-500">เลือกไฟล์ภาพแล้วระบบจะย่อขนาดและบันทึกขึ้น Header อัตโนมัติทันที (หรือวางไฟล์ logo.png / calligraphy.jpg ใน GitHub)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-amber-50/40 rounded-xl p-4 border border-amber-200/70 flex items-center gap-4">
+                <div class="w-20 h-20 rounded-full emblem-ring flex items-center justify-center shrink-0 overflow-hidden p-1">
+                  <img id="previewLogoImg" src="" class="hidden w-full h-full object-contain rounded-full">
+                  <i id="previewLogoEmpty" class="fa-solid fa-school text-emerald-800 text-2xl"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <label class="block text-sm font-bold text-emerald-900 mb-1">1. ตราโรงเรียน (PNG/JPG)</label>
+                  <input id="inputLogoFile" type="file" accept="image/*" onchange="handleHeaderImageSelect('logo', this)" class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-800 file:text-white hover:file:bg-emerald-900 w-full">
+                </div>
+              </div>
+
+              <div class="bg-emerald-950 rounded-xl p-4 border border-gold-400/50 flex items-center gap-4 text-white">
+                <div class="w-40 h-20 rounded-lg bg-emerald-900/60 border border-gold-400/30 flex items-center justify-center shrink-0 overflow-hidden px-2">
+                  <img id="previewCalligraphyImg" src="" class="hidden max-h-14 w-auto object-contain calligraphy-gold-blend">
+                  <span id="previewCalligraphyEmpty" class="font-jawi text-gold-200 text-lg">معهد الثقافة</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <label class="block text-sm font-bold text-gold-200 mb-1">2. ภาพอักษรวิจิตรอาหรับ</label>
+                  <input id="inputCalligraphyFile" type="file" accept="image/*" onchange="handleHeaderImageSelect('calligraphy', this)" class="text-xs text-emerald-100 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-400 file:text-emerald-950 hover:file:bg-gold-200 w-full">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="islamic-card rounded-2xl p-6 space-y-4">
+              <h3 class="font-bold text-emerald-900 text-base border-b pb-2">ตั้งค่าหัวรายงานและผู้ลงนามรับรอง</h3>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อหน่วยงาน / หัวข้อระบบ</label>
+                <input id="setSchoolName" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อหัวหน้าฝ่ายวิชาการ</label>
+                  <input id="setHeadAcademic" type="text" dir="auto" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-jawi text-lg">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อประธานกรรมการนิเทศ</label>
+                  <input id="setHeadCommittee" type="text" dir="auto" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-jawi text-lg">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+                <div><label class="text-xs text-slate-500">เกณฑ์ ممتاز</label><input id="setThExc" type="number" step="0.1" class="w-full px-2 py-1.5 border rounded-lg text-sm"></div>
+                <div><label class="text-xs text-slate-500">เกณฑ์ جيد جدا</label><input id="setThVGood" type="number" step="0.1" class="w-full px-2 py-1.5 border rounded-lg text-sm"></div>
+                <div><label class="text-xs text-slate-500">เกณฑ์ جيد</label><input id="setThGood" type="number" step="0.1" class="w-full px-2 py-1.5 border rounded-lg text-sm"></div>
+                <div><label class="text-xs text-slate-500">เกณฑ์ مقبول</label><input id="setThFair" type="number" step="0.1" class="w-full px-2 py-1.5 border rounded-lg text-sm"></div>
+              </div>
+
+              <div class="flex items-center justify-between bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                <div>
+                  <p class="text-sm font-bold text-emerald-900">เปิดใช้งานรหัส PIN รายบุคคลสำหรับครู</p>
+                  <p class="text-xs text-slate-600">หากเปิด ครูจะต้องกรอก PIN ก่อนดูคะแนนของตนเอง (ค่าเริ่มต้น 1234)</p>
+                </div>
+                <input id="setRequirePin" type="checkbox" class="w-5 h-5 accent-emerald-800 cursor-pointer">
+              </div>
+
+              <button onclick="handleSaveSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-gold-100 text-sm font-bold shadow">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i>บันทึกการตั้งค่า
+              </button>
+
+              <div class="pt-4 border-t border-slate-200 space-y-3">
+                <h4 class="font-bold text-slate-800 text-sm">เปลี่ยนรหัสผ่านแอดมิน</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input id="chgOldPass" type="password" placeholder="รหัสผ่านเดิม" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                  <input id="chgNewPass" type="password" placeholder="รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                </div>
+                <button onclick="handleChangeAdminPassword()" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold">
+                  อัปเดตรหัสผ่านแอดมิน
+                </button>
+              </div>
+            </div>
+
+            <div class="islamic-card rounded-2xl p-6 flex flex-col">
+              <h3 class="font-bold text-emerald-900 text-base border-b pb-2 mb-3">จัดการรหัส PIN ครูรายบุคคล</h3>
+              <input id="pinSearchInput" oninput="renderTeacherPinTable()" type="text" dir="auto" placeholder="ค้นหาชื่อครู..." class="px-3 py-2 rounded-lg border border-slate-300 text-sm mb-3 font-jawi text-base">
+              <div class="overflow-y-auto max-h-[420px] border rounded-xl">
+                <table class="w-full text-sm">
+                  <thead class="bg-amber-50/70 sticky top-0">
+                    <tr>
+                      <th class="py-2 px-3 text-left">ชื่อครู</th>
+                      <th class="py-2 px-3 text-center w-32">รหัส PIN</th>
+                      <th class="py-2 px-3 text-center w-20">บันทึก</th>
+                    </tr>
+                  </thead>
+                  <tbody id="teacherPinTableBody" class="divide-y divide-slate-200"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Printable Official A4 Area -->
+  <div id="printArea" class="print-only"></div>
+
+  <script>
+    // =========================================================================
+    // ลิงก์ Google Apps Script Web App API (/exec)
+    // =========================================================================
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbydbBjwsmVL9KEygfNpfhEwNU-_1qNkPfDpLLS71Gj09XmmZgith7uTjOpWwBPAO4hAnA/exec';
+
+    // ภาพเริ่มต้นเมื่อวางไฟล์ไว้ในโฟลเดอร์เดียวกับ index.html บน GitHub / Vercel
+    const DEFAULT_LOCAL_LOGO = './logo.png';
+    const DEFAULT_LOCAL_CALLIGRAPHY = './calligraphy.jpg';
+
+    const APP = {
+      settings: {},
+      indicatorMeta: [],
+      teacherList: [],
+      teacherCache: {},
+      headerImages: { logo: '', calligraphy: '' },
+      activeLogoSrc: '',
+      activeCalligraphySrc: '',
+      selectedTeacherKey: null,
+      selectedTeacherRecords: [],
+      activeRoundIndex: 0,
+      compareMode: false,
+
+      adminToken: sessionStorage.getItem('SUP_ADMIN_TOKEN') || null,
+      adminRecords: [],
+      adminFilteredRecords: [],
+      adminPage: 1,
+      adminPageSize: 20,
+      adminAudit: null,
+      nameMappings: {},
+      teacherPins: {},
+      lastSynced: '',
+
+      charts: { teacherDomain: null, teacherCompare: null, adminBar: null, adminQuality: null }
+    };
+
+    const DOMAIN_LABELS = [
+      '1. การเตรียมการสอน',
+      '2. การจัดการเรียนการสอน',
+      '3. กิจกรรม Active Learning',
+      '4. ปฏิสัมพันธ์กับผู้เรียน',
+      '5. การวัดและประเมินผล',
+      '6. การจัดการชั้นเรียน'
+    ];
+
+    // =========================================================================
+    // API CONNECTOR (NO CORS PREFLIGHT)
+    // =========================================================================
+    async function callApi(action, payload = {}) {
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...payload }),
+        redirect: 'follow'
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์');
+      return json.data;
+    }
+
+    function showLoading(msg) {
+      document.getElementById('loadingText').textContent = msg || 'กำลังประมวลผล...';
+      document.getElementById('loadingOverlay').classList.remove('hidden');
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const inner = document.getElementById('toastInner');
+      const colors = { success: 'bg-emerald-800 border border-gold-400/60', error: 'bg-rose-600', info: 'bg-teal-700' };
+      inner.className = `px-5 py-3 rounded-xl shadow-lg text-white font-medium flex items-center gap-2.5 ${colors[type] || colors.info}`;
+      inner.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${escapeHtml(msg)}</span>`;
+      box.classList.remove('hidden');
+      clearTimeout(APP.toastTimer);
+      APP.toastTimer = setTimeout(() => box.classList.add('hidden'), 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function isArabicOrJawi(text) {
+      return /[\u0600-\u06FF\u0750-\u077F]/.test(String(text || ''));
+    }
+
+    function formatFeedbackHtml(text) {
+      if (!text || !text.trim()) return '<p class="text-slate-400 italic text-sm">ไม่มีข้อเสนอแนะเพิ่มเติม</p>';
+      return text.split('\n').filter(l => l.trim() !== '').map(line => {
+        const cls = isArabicOrJawi(line) ? 'feedback-line feedback-line-jawi text-emerald-950' : 'feedback-line feedback-line-thai text-slate-800';
+        return `<p dir="auto" class="${cls}">${escapeHtml(line.trim())}</p>`;
+      }).join('');
+    }
+
+    function getQualityBadge(quality) {
+      const q = String(quality || '').trim();
+      if (q.includes('ممتاز')) return `<span class="px-2.5 py-0.5 rounded-full text-sm font-jawi font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">${escapeHtml(q)}</span>`;
+      if (q.includes('جيد جدا')) return `<span class="px-2.5 py-0.5 rounded-full text-sm font-jawi font-bold bg-teal-100 text-teal-900 border border-teal-300">${escapeHtml(q)}</span>`;
+      if (q.includes('جيد')) return `<span class="px-2.5 py-0.5 rounded-full text-sm font-jawi font-bold bg-amber-100 text-amber-900 border border-amber-300">${escapeHtml(q)}</span>`;
+      return `<span class="px-2.5 py-0.5 rounded-full text-sm font-jawi font-bold bg-slate-100 text-slate-700">${escapeHtml(q || '-')}</span>`;
+    }
+
+    // =========================================================================
+    // HEADER IMAGES (รองรับทั้งไฟล์ใน GitHub และการอัปโหลดผ่านหน้าแอดมิน)
+    // =========================================================================
+    function setImageWithFallback(src, imgEl, fbEl, previewImgEl, previewEmptyEl, activeProp) {
+      if (!src) return;
+      const probe = new Image();
+      probe.onload = () => {
+        APP[activeProp] = src;
+        imgEl.src = src;
+        imgEl.classList.remove('hidden');
+        fbEl.classList.add('hidden');
+        if (previewImgEl) {
+          previewImgEl.src = src;
+          previewImgEl.classList.remove('hidden');
+          previewEmptyEl.classList.add('hidden');
+        }
+      };
+      probe.src = src;
+    }
+
+    function applyHeaderImagesToUI() {
+      const logoSrc = (APP.headerImages && APP.headerImages.logo) || DEFAULT_LOCAL_LOGO;
+      const calSrc = (APP.headerImages && APP.headerImages.calligraphy) || DEFAULT_LOCAL_CALLIGRAPHY;
+
+      setImageWithFallback(
+        logoSrc,
+        document.getElementById('headerLogoImg'),
+        document.getElementById('headerLogoFallback'),
+        document.getElementById('previewLogoImg'),
+        document.getElementById('previewLogoEmpty'),
+        'activeLogoSrc'
+      );
+
+      setImageWithFallback(
+        calSrc,
+        document.getElementById('headerCalligraphyImg'),
+        document.getElementById('headerCalligraphyFallback'),
+        document.getElementById('previewCalligraphyImg'),
+        document.getElementById('previewCalligraphyEmpty'),
+        'activeCalligraphySrc'
+      );
+    }
+
+    function compressImageFile(file, maxW, maxH, mimeType) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * ratio);
+            canvas.height = Math.round(img.height * ratio);
+            const ctx = canvas.getContext('2d');
+            if (mimeType === 'image/jpeg') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            let quality = 0.88;
+            let dataUri = canvas.toDataURL(mimeType, quality);
+            while (dataUri.length > 42000 && quality > 0.35) {
+              quality -= 0.1;
+              dataUri = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve(dataUri);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleHeaderImageSelect(type, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      showLoading('กำลังย่อขนาดและบันทึกภาพขึ้น Header...');
+      try {
+        const dataUri = type === 'logo'
+          ? await compressImageFile(file, 200, 200, 'image/png')
+          : await compressImageFile(file, 520, 160, 'image/jpeg');
+
+        const logoToSave = type === 'logo' ? dataUri : (APP.headerImages.logo || '');
+        const calToSave = type === 'calligraphy' ? dataUri : (APP.headerImages.calligraphy || '');
+
+        const res = await callApi('saveHeaderImages', {
+          token: APP.adminToken,
+          logoDataUri: logoToSave,
+          calligraphyDataUri: calToSave
+        });
+        APP.headerImages = res.headerImages;
+        applyHeaderImagesToUI();
+        showToast('บันทึกภาพขึ้น Header เรียบร้อยแล้ว', 'success');
+      } catch (err) {
+        if (String(err.message).includes('SESSION_EXPIRED')) {
+          handleAdminLogout();
+          showToast('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่', 'error');
+        } else {
+          showToast('บันทึกภาพไม่สำเร็จ: ' + err.message, 'error');
+        }
+      } finally {
+        hideLoading();
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & PORTAL SWITCHING
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', initApp);
+
+    async function initApp() {
+      applyHeaderImagesToUI();
+
+      showLoading('กำลังโหลดรายชื่อครู...');
+      try {
+        const data = await callApi('getInitialAppData');
+        APP.settings = data.settings;
+        APP.indicatorMeta = data.indicatorMeta;
+        APP.teacherList = data.teacherList || [];
+        APP.lastSynced = data.lastSynced || '-';
+        if (data.headerImages) {
+          APP.headerImages = data.headerImages;
+          applyHeaderImagesToUI();
+        }
+
+        document.getElementById('headerSchoolName').textContent = APP.settings.schoolName || 'โรงเรียนประสานวิทยามูลนิธิ อ.ยะรัง จ.ปัตตานี';
+        document.getElementById('teacherLastSync').textContent = APP.lastSynced;
+
+        setupTeacherAutocomplete();
+        if (APP.adminToken) document.getElementById('btnAdminLogout').classList.remove('hidden');
+      } catch (err) {
+        showToast('เชื่อมต่อ API ไม่สำเร็จ: ' + err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function switchPortal(portal) {
+      const tPortal = document.getElementById('teacherPortal');
+      const aPortal = document.getElementById('adminPortal');
+      const btnT = document.getElementById('btnNavTeacher');
+      const btnA = document.getElementById('btnNavAdmin');
+
+      const activeCls = 'px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-gold-400 to-gold-500 text-emerald-950 shadow transition';
+      const inactiveCls = 'px-4 py-2 rounded-xl text-sm font-semibold text-gold-100 hover:bg-white/10 transition';
+
+      if (portal === 'teacher') {
+        tPortal.classList.remove('hidden');
+        aPortal.classList.add('hidden');
+        btnT.className = activeCls;
+        btnA.className = inactiveCls;
+      } else {
+        tPortal.classList.add('hidden');
+        aPortal.classList.remove('hidden');
+        btnA.className = activeCls;
+        btnT.className = inactiveCls;
+
+        if (APP.adminToken) {
+          if (APP.adminRecords.length > 0) {
+            document.getElementById('adminLoginBox').classList.add('hidden');
+            document.getElementById('adminDashboardContent').classList.remove('hidden');
+          } else {
+            loadAdminDashboard();
+          }
+        } else {
+          document.getElementById('adminLoginBox').classList.remove('hidden');
+          document.getElementById('adminDashboardContent').classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // PORTAL 1: TEACHER SEARCH & REPORT
+    // =========================================================================
+    function setupTeacherAutocomplete() {
+      const input = document.getElementById('teacherSearchInput');
+      const dropdown = document.getElementById('teacherAutocomplete');
+      let searchTimer = null;
+
+      const renderList = (query) => {
+        const q = (query || '').trim().toLowerCase();
+        const filtered = APP.teacherList.filter(t => !q || t.teacherName.toLowerCase().includes(q) || t.teacherKey.includes(q));
+        if (filtered.length === 0) {
+          dropdown.innerHTML = '<div class="px-4 py-3 text-sm text-slate-400 text-center">ไม่พบรายชื่อครูที่ค้นหา</div>';
+        } else {
+          dropdown.innerHTML = filtered.slice(0, 45).map(t => `
+            <button type="button" onclick="selectTeacher(decodeURIComponent('${encodeURIComponent(t.teacherKey)}'), decodeURIComponent('${encodeURIComponent(t.teacherName)}'))"
+              class="w-full px-4 py-2 text-left hover:bg-amber-50/70 flex items-center justify-between gap-2 transition">
+              <span dir="auto" class="font-jawi text-xl text-emerald-950 font-semibold">${escapeHtml(t.teacherName)}</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 shrink-0">${t.count} ครั้ง</span>
+            </button>
+          `).join('');
+        }
+        dropdown.classList.remove('hidden');
+      };
+
+      input.addEventListener('focus', () => renderList(input.value));
+      input.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => renderList(input.value), 160);
+      });
+      document.addEventListener('click', (e) => {
+        if (!input.contains(e.target) && !dropdown.contains(e.target)) dropdown.classList.add('hidden');
+      });
+    }
+
+    function clearTeacherSearch() {
+      document.getElementById('teacherSearchInput').value = '';
+      document.getElementById('teacherAutocomplete').classList.add('hidden');
+      document.getElementById('teacherReportArea').classList.add('hidden');
+      document.getElementById('teacherEmptyState').classList.remove('hidden');
+    }
+
+    async function selectTeacher(teacherKey, teacherName) {
+      document.getElementById('teacherSearchInput').value = teacherName;
+      document.getElementById('teacherAutocomplete').classList.add('hidden');
+      APP.selectedTeacherKey = teacherKey;
+
+      if (APP.teacherCache[teacherKey]) {
+        displayTeacherReport(APP.teacherCache[teacherKey]);
+        return;
+      }
+
+      if (APP.settings.requireTeacherPin && !APP.adminToken) {
+        document.getElementById('pinTeacherName').textContent = teacherName;
+        document.getElementById('teacherPinInput').value = '';
+        document.getElementById('pinErrorMsg').classList.add('hidden');
+        document.getElementById('teacherPinModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('teacherPinInput').focus(), 100);
+        return;
+      }
+
+      showLoading('กำลังเปิดรายงานของ ' + teacherName + '...');
+      try {
+        const res = await callApi('verifyTeacherPinAndGetRecords', {
+          teacherKey: teacherKey,
+          inputPin: '',
+          adminToken: APP.adminToken
+        });
+        if (res.success) {
+          APP.teacherCache[teacherKey] = res.records;
+          displayTeacherReport(res.records);
+        } else {
+          showToast(res.message, 'error');
+        }
+      } catch (e) {
+        showToast('เกิดข้อผิดพลาด: ' + e.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function closePinModal() {
+      document.getElementById('teacherPinModal').classList.add('hidden');
+    }
+
+    async function submitTeacherPin() {
+      const pin = document.getElementById('teacherPinInput').value.trim();
+      if (!pin) return;
+      showLoading('กำลังตรวจสอบรหัส PIN...');
+      try {
+        const res = await callApi('verifyTeacherPinAndGetRecords', {
+          teacherKey: APP.selectedTeacherKey,
+          inputPin: pin,
+          adminToken: APP.adminToken
+        });
+        if (res.success) {
+          closePinModal();
+          APP.teacherCache[APP.selectedTeacherKey] = res.records;
+          displayTeacherReport(res.records);
+        } else {
+          const errEl = document.getElementById('pinErrorMsg');
+          errEl.textContent = res.message;
+          errEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        showToast('ตรวจสอบ PIN ล้มเหลว: ' + e.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function displayTeacherReport(records) {
+      if (!records || records.length === 0) return showToast('ไม่พบข้อมูลผลการนิเทศ', 'error');
+      APP.selectedTeacherRecords = records;
+      APP.activeRoundIndex = 0;
+      APP.compareMode = false;
+
+      document.getElementById('teacherEmptyState').classList.add('hidden');
+      document.getElementById('teacherReportArea').classList.remove('hidden');
+      document.getElementById('singleRoundView').classList.remove('hidden');
+      document.getElementById('compareRoundsView').classList.add('hidden');
+
+      const avgAll = records.reduce((s, r) => s + (r.avgScore || 0), 0) / records.length;
+      const latest = records[records.length - 1];
+      document.getElementById('kpiTeacherName').textContent = latest.teacherName;
+      document.getElementById('kpiTeacherRounds').textContent = records.length;
+      document.getElementById('kpiTeacherAvg').textContent = avgAll.toFixed(2);
+      document.getElementById('kpiTeacherQuality').textContent = latest.quality || '-';
+
+      const btnComp = document.getElementById('btnCompareRounds');
+      if (records.length > 1) {
+        btnComp.classList.remove('hidden');
+        btnComp.innerHTML = '<i class="fa-solid fa-code-compare mr-1.5 text-gold-600"></i>เปรียบเทียบพัฒนาการ';
+      } else {
+        btnComp.classList.add('hidden');
+      }
+
+      renderRoundTabs();
+      renderActiveRoundDetail();
+    }
+
+    function renderRoundTabs() {
+      const container = document.getElementById('roundTabsContainer');
+      container.innerHTML = APP.selectedTeacherRecords.map((r, idx) => `
+        <button onclick="selectRound(${idx})"
+          class="px-4 py-2 rounded-xl text-sm font-semibold transition ${!APP.compareMode && idx === APP.activeRoundIndex ? 'bg-emerald-900 text-gold-100 shadow border border-gold-400/50' : 'bg-amber-50/70 text-emerald-950 hover:bg-amber-100/70 border border-amber-200/70'}">
+          ครั้งที่ ${idx + 1} <span class="text-xs opacity-80">(${escapeHtml(r.date || r.sheetName)})</span>
+        </button>
+      `).join('');
+    }
+
+    function selectRound(idx) {
+      APP.compareMode = false;
+      APP.activeRoundIndex = idx;
+      document.getElementById('singleRoundView').classList.remove('hidden');
+      document.getElementById('compareRoundsView').classList.add('hidden');
+      document.getElementById('btnCompareRounds').innerHTML = '<i class="fa-solid fa-code-compare mr-1.5 text-gold-600"></i>เปรียบเทียบพัฒนาการ';
+      renderRoundTabs();
+      renderActiveRoundDetail();
+    }
+
+    function toggleCompareMode() {
+      APP.compareMode = !APP.compareMode;
+      renderRoundTabs();
+      if (APP.compareMode) {
+        document.getElementById('singleRoundView').classList.add('hidden');
+        document.getElementById('compareRoundsView').classList.remove('hidden');
+        document.getElementById('btnCompareRounds').innerHTML = '<i class="fa-solid fa-arrow-left mr-1.5"></i>กลับไปดูรายครั้ง';
+        renderCompareView();
+      } else {
+        selectRound(APP.activeRoundIndex);
+      }
+    }
+
+    function renderActiveRoundDetail() {
+      const rec = APP.selectedTeacherRecords[APP.activeRoundIndex];
+      if (!rec) return;
+
+      document.getElementById('metaDate').textContent = rec.date || '-';
+      document.getElementById('metaClass').textContent = rec.classRoom || '-';
+      document.getElementById('metaSubject').textContent = rec.subject || '-';
+      document.getElementById('metaPeriod').textContent = rec.period || '-';
+      document.getElementById('metaEvaluator').textContent = rec.evaluator || '-';
+      document.getElementById('roundTotalScore').textContent = rec.totalScore || 0;
+      document.getElementById('roundAvgScore').textContent = (rec.avgScore || 0).toFixed(2);
+
+      const tbody = document.getElementById('indicatorTableBody');
+      let lastDomain = 0;
+      let html = '';
+      APP.indicatorMeta.forEach(m => {
+        if (m.domain !== lastDomain) {
+          lastDomain = m.domain;
+          html += `
+            <tr class="bg-amber-50/70">
+              <td colspan="3" class="py-2 px-3 font-bold text-emerald-950 text-xs flex justify-between items-center">
+                <span>ด้านที่ ${m.domain}: ${escapeHtml(m.domainTh)}</span>
+                <span class="font-jawi text-base text-emerald-800">${escapeHtml(m.domainJawi)}</span>
+              </td>
+            </tr>`;
+        }
+        const sc = rec.scores[m.code];
+        const badgeColor = sc >= 4.5 ? 'bg-emerald-100 text-emerald-900' : (sc >= 3.5 ? 'bg-teal-100 text-teal-900' : 'bg-amber-100 text-amber-900');
+        html += `
+          <tr class="hover:bg-amber-50/30">
+            <td class="py-2.5 px-3 text-center font-semibold text-slate-600">${m.code}</td>
+            <td class="py-2.5 px-3">
+              <div dir="rtl" class="font-jawi text-lg text-slate-900 leading-snug">${escapeHtml(m.labelJawi)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(m.labelTh)}</div>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <span class="inline-block w-9 py-1 rounded-lg font-bold ${badgeColor}">${sc !== undefined ? sc : '-'}</span>
+            </td>
+          </tr>`;
+      });
+      tbody.innerHTML = html;
+      document.getElementById('roundFeedbackBox').innerHTML = formatFeedbackHtml(rec.feedback);
+      renderTeacherChart();
+    }
+
+    function renderTeacherChart() {
+      const rec = APP.selectedTeacherRecords[APP.activeRoundIndex];
+      if (!rec) return;
+      const type = document.getElementById('teacherChartType').value;
+      const ctx = document.getElementById('teacherDomainChart').getContext('2d');
+      const dataVals = [1, 2, 3, 4, 5, 6].map(d => rec.domainAverages[d] || 0);
+
+      if (APP.charts.teacherDomain && APP.charts.teacherDomain.config.type === type) {
+        APP.charts.teacherDomain.data.datasets[0].data = dataVals;
+        APP.charts.teacherDomain.update('none');
+        return;
+      }
+
+      if (APP.charts.teacherDomain) APP.charts.teacherDomain.destroy();
+      APP.charts.teacherDomain = new Chart(ctx, {
+        type: type,
+        data: {
+          labels: DOMAIN_LABELS,
+          datasets: [{
+            label: `คะแนนเฉลี่ย (ครั้งที่ ${APP.activeRoundIndex + 1})`,
+            data: dataVals,
+            backgroundColor: type === 'radar' ? 'rgba(6, 78, 59, 0.22)' : 'rgba(6, 78, 59, 0.88)',
+            borderColor: '#064e3b',
+            pointBackgroundColor: '#d4af37',
+            borderWidth: 2,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: false,
+          scales: type === 'radar' ? { r: { min: 0, max: 5, ticks: { stepSize: 1 } } } : { y: { min: 0, max: 5, ticks: { stepSize: 1 } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function renderCompareView() {
+      const recs = APP.selectedTeacherRecords;
+      const colors = [
+        { bg: 'rgba(6, 95, 70, 0.82)', border: '#064e3b' },
+        { bg: 'rgba(200, 162, 75, 0.85)', border: '#947214' },
+        { bg: 'rgba(15, 118, 110, 0.78)', border: '#115e59' }
+      ];
+
+      const ctx = document.getElementById('teacherCompareChart').getContext('2d');
+      if (APP.charts.teacherCompare) APP.charts.teacherCompare.destroy();
+
+      APP.charts.teacherCompare = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: DOMAIN_LABELS,
+          datasets: recs.map((r, i) => ({
+            label: `ครั้งที่ ${i + 1} (${r.date || '-'})`,
+            data: [1, 2, 3, 4, 5, 6].map(d => r.domainAverages[d] || 0),
+            backgroundColor: colors[i % colors.length].bg,
+            borderColor: colors[i % colors.length].border,
+            borderWidth: 1.5,
+            borderRadius: 6
+          }))
+        },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { y: { min: 0, max: 5, ticks: { stepSize: 1 } } } }
+      });
+
+      const thead = document.getElementById('compareTableHead');
+      const tbody = document.getElementById('compareTableBody');
+      thead.innerHTML = `
+        <tr>
+          <th class="py-2.5 px-3 text-center w-14">ข้อ</th>
+          <th class="py-2.5 px-3 text-left">ตัวชี้วัด</th>
+          ${recs.map((r, i) => `<th class="py-2.5 px-3 text-center">ครั้งที่ ${i + 1}<br><span class="text-xs font-normal opacity-80">${escapeHtml(r.date || '')}</span></th>`).join('')}
+          <th class="py-2.5 px-3 text-center">พัฒนาการ (ล่าสุด-แรก)</th>
+        </tr>`;
+
+      tbody.innerHTML = APP.indicatorMeta.map(m => {
+        const firstVal = recs[0].scores[m.code] ?? 0;
+        const lastVal = recs[recs.length - 1].scores[m.code] ?? 0;
+        const diff = Math.round((lastVal - firstVal) * 100) / 100;
+        const diffHtml = diff > 0
+          ? `<span class="text-emerald-700 font-bold">+${diff} <i class="fa-solid fa-arrow-trend-up"></i></span>`
+          : (diff < 0 ? `<span class="text-rose-600 font-bold">${diff} <i class="fa-solid fa-arrow-trend-down"></i></span>` : '<span class="text-slate-400">คงที่</span>');
+
+        return `
+          <tr class="hover:bg-amber-50/30">
+            <td class="py-2 px-3 text-center font-semibold">${m.code}</td>
+            <td class="py-2 px-3">
+              <div dir="rtl" class="font-jawi text-base">${escapeHtml(m.labelJawi)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(m.labelTh)}</div>
+            </td>
+            ${recs.map(r => `<td class="py-2 px-3 text-center font-bold">${r.scores[m.code] ?? '-'}</td>`).join('')}
+            <td class="py-2 px-3 text-center">${diffHtml}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // OFFICIAL A4 PRINT / PDF
+    // =========================================================================
+    function buildPrintBrandBanner() {
+      const logo = APP.activeLogoSrc;
+      const cal = APP.activeCalligraphySrc;
+      if (!logo && !cal) return '';
+      return `
+        <div class="a4-brand-banner">
+          ${logo ? `<img src="${logo}" class="a4-logo">` : ''}
+          <div style="text-align:center;">
+            ${cal ? `<img src="${cal}" class="a4-calligraphy" style="margin:0 auto;">` : ''}
+            <div style="font-size:10.5pt;font-weight:bold;color:#064e3b;">${escapeHtml(APP.settings.schoolName || 'โรงเรียนประสานวิทยามูลนิธิ อ.ยะรัง จ.ปัตตานี')}</div>
+          </div>
+        </div>`;
+    }
+
+    function printIndividualReport(customRecord) {
+      const rec = customRecord || APP.selectedTeacherRecords[APP.activeRoundIndex];
+      if (!rec) return;
+
+      const sigAcad = rec.sigAcademic || APP.settings.headAcademicName || 'عمران وي يوسف';
+      const sigComm = rec.sigCommittee || APP.settings.headCommitteeName || 'ذوالكفلي أبواء';
+
+      let rowsHtml = '';
+      let lastDomain = 0;
+      APP.indicatorMeta.forEach(m => {
+        if (m.domain !== lastDomain) {
+          lastDomain = m.domain;
+          rowsHtml += `
+            <tr style="background:#f8fafc;">
+              <td style="text-align:center;font-weight:bold;">${m.domain}</td>
+              <td class="a4-jawi-cell" style="font-weight:bold;">بهاڬين ${m.domain}: ${escapeHtml(m.domainJawi)}</td>
+              <td style="text-align:center;font-weight:bold;">-</td>
+            </tr>`;
+        }
+        rowsHtml += `
+          <tr>
+            <td style="text-align:center;">${m.code}</td>
+            <td class="a4-jawi-cell">${escapeHtml(m.labelJawi)}</td>
+            <td style="text-align:center;font-weight:bold;">${rec.scores[m.code] ?? '-'}</td>
+          </tr>`;
+      });
+
+      document.getElementById('printArea').innerHTML = `
+        <div class="a4-sheet">
+          ${buildPrintBrandBanner()}
+          <div class="a4-header-jawi">لاڤوران حاصيل تقييم ڬورو ددالم فلقسنأن ڤڠاجران دان ڤمبلاجران</div>
+
+          <table class="a4-table" style="margin-bottom:8px;">
+            <tr>
+              <td class="a4-jawi-cell" style="width:50%;"><strong>ڬورو منريما تقييم:</strong> ${escapeHtml(rec.teacherName)}</td>
+              <td class="a4-jawi-cell" style="width:50%;"><strong>تاريخ تقييم:</strong> ${escapeHtml(rec.date || '-')}</td>
+            </tr>
+            <tr>
+              <td class="a4-jawi-cell"><strong>مادة:</strong> ${escapeHtml(rec.subject || '-')} &nbsp;|&nbsp; <strong>كلس:</strong> ${escapeHtml(rec.classRoom || '-')} &nbsp;|&nbsp; <strong>حصة:</strong> ${escapeHtml(rec.period || '-')}</td>
+              <td class="a4-jawi-cell"><strong>فنتقييم:</strong> ${escapeHtml(rec.evaluator || '-')}</td>
+            </tr>
+          </table>
+
+          <table class="a4-table">
+            <thead>
+              <tr>
+                <th style="width:12%;">بيلاڠن</th>
+                <th style="width:74%;">موضوع / ตัวชี้วัดการนิเทศ</th>
+                <th style="width:14%;">مركة (5)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr style="background:#ecfdf5;font-weight:bold;">
+                <td colspan="2" class="a4-jawi-cell">مركة هيمفون (คะแนนรวมเต็ม 50)</td>
+                <td style="text-align:center;font-size:12pt;">${rec.totalScore || 0}</td>
+              </tr>
+              <tr style="background:#fefce8;font-weight:bold;">
+                <td colspan="2" class="a4-jawi-cell">
+                  روموسن حاصل تقييم — فوراتا مركة: <strong>${(rec.avgScore || 0).toFixed(2)}</strong> &nbsp;&nbsp;|&nbsp;&nbsp; تاهف كواليتي: <strong>${escapeHtml(rec.quality || '-')}</strong>
+                </td>
+                <td style="text-align:center;font-family:'Scheherazade New',serif;font-size:14pt;">${escapeHtml(rec.quality || '-')}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="border:1px solid #334155;padding:8px 12px;margin-top:8px;min-height:64px;">
+            <div class="a4-jawi-cell" style="font-weight:bold;border-bottom:1px dashed #cbd5e1;margin-bottom:5px;">فڠوشوران (ข้อเสนอแนะจากผู้นิเทศ):</div>
+            <div>${formatFeedbackHtml(rec.feedback)}</div>
+          </div>
+
+          <div class="a4-sig-grid">
+            <div>
+              <p style="margin-bottom:20px;">........................................................</p>
+              <p class="font-jawi" style="font-size:14.5pt;font-weight:bold;">( ${escapeHtml(sigAcad)} )</p>
+              <p class="font-jawi" style="font-size:12.5pt;">${escapeHtml(APP.settings.headAcademicTitle || 'كتوا شؤون التعليم')}</p>
+            </div>
+            <div>
+              <p style="margin-bottom:20px;">........................................................</p>
+              <p class="font-jawi" style="font-size:14.5pt;font-weight:bold;">( ${escapeHtml(sigComm)} )</p>
+              <p class="font-jawi" style="font-size:12.5pt;">${escapeHtml(APP.settings.headCommitteeTitle || 'كتوا لجنة تقييم')}</p>
+            </div>
+          </div>
+        </div>`;
+
+      setTimeout(() => window.print(), 150);
+    }
+
+    function printExecutiveSummary() {
+      const recs = APP.adminFilteredRecords;
+      const uniqueTeachers = new Set(recs.map(r => r.teacherKey)).size;
+      const avgAll = recs.length ? (recs.reduce((s, r) => s + (r.avgScore || 0), 0) / recs.length).toFixed(2) : '0.00';
+
+      const domainRows = [1, 2, 3, 4, 5, 6].map((d, idx) => {
+        const avg = recs.length ? (recs.reduce((s, r) => s + (r.domainAverages[d] || 0), 0) / recs.length).toFixed(2) : '0.00';
+        return `<tr><td>${DOMAIN_LABELS[idx]}</td><td style="text-align:center;font-weight:bold;">${avg} / 5.00</td></tr>`;
+      }).join('');
+
+      const recRows = recs.map((r, i) => `
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td class="a4-jawi-cell">${escapeHtml(r.teacherName)}</td>
+          <td style="text-align:center;">${escapeHtml(r.date || '-')}</td>
+          <td class="a4-jawi-cell">${escapeHtml(r.subject || '-')} (${escapeHtml(r.classRoom || '-')})</td>
+          <td style="text-align:center;">${r.totalScore}</td>
+          <td style="text-align:center;font-weight:bold;">${(r.avgScore || 0).toFixed(2)}</td>
+          <td class="a4-jawi-cell" style="text-align:center;">${escapeHtml(r.quality || '-')}</td>
+        </tr>`).join('');
+
+      document.getElementById('printArea').innerHTML = `
+        <div class="a4-sheet">
+          ${buildPrintBrandBanner()}
+          <h2 style="text-align:center;font-size:15pt;font-weight:bold;margin-bottom:4px;">รายงานสรุปผลการนิเทศการสอนภาพรวมสำหรับผู้บริหาร</h2>
+          <p style="text-align:center;font-size:10pt;color:#475569;margin-bottom:10px;">พิมพ์เมื่อ ${new Date().toLocaleDateString('th-TH')}</p>
+
+          <table class="a4-table" style="margin-bottom:12px;">
+            <tr><th>จำนวนครูที่รับการนิเทศ</th><th>จำนวนครั้งนิเทศ</th><th>คะแนนเฉลี่ยรวม</th></tr>
+            <tr>
+              <td style="text-align:center;font-size:12pt;font-weight:bold;">${uniqueTeachers} คน</td>
+              <td style="text-align:center;font-size:12pt;font-weight:bold;">${recs.length} ครั้ง</td>
+              <td style="text-align:center;font-size:12pt;font-weight:bold;">${avgAll} / 5.00</td>
+            </tr>
+          </table>
+
+          <h3 style="font-size:11pt;font-weight:bold;margin-bottom:4px;">สรุปคะแนนเฉลี่ยรายด้าน (6 ด้าน)</h3>
+          <table class="a4-table" style="margin-bottom:12px;">
+            <thead><tr><th>ด้านการนิเทศ</th><th style="width:25%;">คะแนนเฉลี่ย</th></tr></thead>
+            <tbody>${domainRows}</tbody>
+          </table>
+
+          <h3 style="font-size:11pt;font-weight:bold;margin-bottom:4px;">รายละเอียดผลการนิเทศ (${recs.length} รายการ)</h3>
+          <table class="a4-table">
+            <thead>
+              <tr>
+                <th style="width:6%;">#</th><th>ชื่อครู</th><th style="width:13%;">วันที่</th><th>วิชา / ชั้น</th>
+                <th style="width:9%;">รวม</th><th style="width:9%;">เฉลี่ย</th><th style="width:12%;">คุณภาพ</th>
+              </tr>
+            </thead>
+            <tbody>${recRows}</tbody>
+          </table>
+        </div>`;
+
+      setTimeout(() => window.print(), 150);
+    }
+
+    // =========================================================================
+    // PORTAL 2: ADMIN AUTH, DASHBOARD, AUDIT & SETTINGS
+    // =========================================================================
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('adminUserInput').value.trim();
+      const password = document.getElementById('adminPassInput').value;
+      const errEl = document.getElementById('adminLoginError');
+      errEl.classList.add('hidden');
+
+      showLoading('กำลังตรวจสอบสิทธิ์แอดมิน...');
+      try {
+        const res = await callApi('adminLogin', { username, password });
+        if (res.success) {
+          APP.adminToken = res.token;
+          sessionStorage.setItem('SUP_ADMIN_TOKEN', res.token);
+          document.getElementById('btnAdminLogout').classList.remove('hidden');
+          await loadAdminDashboard();
+        } else {
+          errEl.textContent = res.message;
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        showToast('เข้าสู่ระบบไม่สำเร็จ: ' + err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    async function handleAdminLogout() {
+      if (APP.adminToken) await callApi('adminLogout', { token: APP.adminToken }).catch(() => {});
+      APP.adminToken = null;
+      APP.adminRecords = [];
+      sessionStorage.removeItem('SUP_ADMIN_TOKEN');
+      document.getElementById('btnAdminLogout').classList.add('hidden');
+      document.getElementById('adminDashboardContent').classList.add('hidden');
+      document.getElementById('adminLoginBox').classList.remove('hidden');
+      showToast('ออกจากระบบแอดมินแล้ว', 'info');
+    }
+
+    async function loadAdminDashboard() {
+      showLoading('กำลังโหลดแดชบอร์ดฝ่ายวิชาการ...');
+      try {
+        const data = await callApi('getAdminDashboardData', { token: APP.adminToken });
+        hydrateAdminData(data);
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminDashboardContent').classList.remove('hidden');
+      } catch (err) {
+        if (String(err.message).includes('SESSION_EXPIRED')) {
+          handleAdminLogout();
+          showToast('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่', 'error');
+        } else {
+          showToast('โหลดข้อมูลแอดมินล้มเหลว: ' + err.message, 'error');
+        }
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function hydrateAdminData(data) {
+      APP.adminRecords = data.records || [];
+      APP.adminFilteredRecords = [...APP.adminRecords];
+      APP.adminAudit = data.audit;
+      APP.settings = data.settings;
+      APP.nameMappings = data.nameMappings || {};
+      APP.teacherPins = data.teacherPins || {};
+      APP.lastSynced = data.lastSynced || '-';
+      if (data.headerImages) APP.headerImages = data.headerImages;
+      APP.teacherCache = {};
+
+      APP.adminRecords.forEach(r => {
+        if (!APP.teacherCache[r.teacherKey]) APP.teacherCache[r.teacherKey] = [];
+        APP.teacherCache[r.teacherKey].push(r);
+      });
+
+      document.getElementById('admLastSync').textContent = APP.lastSynced;
+      document.getElementById('teacherLastSync').textContent = APP.lastSynced;
+      applyHeaderImagesToUI();
+
+      populateFilterDropdowns();
+      executeAdminFilters();
+      renderAuditSection();
+      populateSettingsForm();
+      renderTeacherPinTable();
+    }
+
+    async function handleSyncSheets() {
+      showLoading('กำลังซิงก์ข้อมูลล่าสุดจาก Google Sheets...');
+      try {
+        const data = await callApi('syncAllSheetsToCache', { token: APP.adminToken });
+        hydrateAdminData(data);
+        showToast(`ซิงก์ข้อมูลสำเร็จทั้งหมด ${data.records.length} รายการ`, 'success');
+      } catch (err) {
+        showToast('ซิงก์ข้อมูลไม่สำเร็จ: ' + err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function switchAdminTab(tab) {
+      ['overview', 'audit', 'settings'].forEach(t => {
+        document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+        btn.className = t === tab
+          ? 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-900 text-gold-100'
+          : 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+    }
+
+    function populateFilterDropdowns() {
+      const fill = (id, values, placeholder) => {
+        const el = document.getElementById(id);
+        const unique = [...new Set(values.filter(Boolean))].sort();
+        el.innerHTML = `<option value="">${placeholder}</option>` + unique.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      };
+      fill('fltSubject', APP.adminRecords.map(r => r.subject), 'ทุกรายวิชา (مادة)');
+      fill('fltClass', APP.adminRecords.map(r => r.classRoom), 'ทุกชั้นเรียน (كلس)');
+      fill('fltEvaluator', APP.adminRecords.map(r => r.evaluator), 'ผู้นิเทศทั้งหมด (فنتقييم)');
+      fill('fltQuality', APP.adminRecords.map(r => r.quality), 'ทุกระดับคุณภาพ');
+    }
+
+    function resetAdminFilters() {
+      ['fltTeacher', 'fltSubject', 'fltClass', 'fltEvaluator', 'fltQuality', 'fltStatus', 'fltDateFrom', 'fltDateTo']
+        .forEach(id => document.getElementById(id).value = '');
+      executeAdminFilters();
+    }
+
+    let filterDebounceTimer = null;
+    function applyAdminFilters() {
+      clearTimeout(filterDebounceTimer);
+      filterDebounceTimer = setTimeout(executeAdminFilters, 240);
+    }
+
+    function executeAdminFilters() {
+      const qTeacher = document.getElementById('fltTeacher').value.trim().toLowerCase();
+      const subject = document.getElementById('fltSubject').value;
+      const cls = document.getElementById('fltClass').value;
+      const evaluator = document.getElementById('fltEvaluator').value;
+      const quality = document.getElementById('fltQuality').value;
+      const status = document.getElementById('fltStatus').value;
+      const dFrom = document.getElementById('fltDateFrom').value.trim();
+      const dTo = document.getElementById('fltDateTo').value.trim();
+
+      const countByTeacher = {};
+      APP.adminRecords.forEach(r => countByTeacher[r.teacherKey] = (countByTeacher[r.teacherKey] || 0) + 1);
+
+      APP.adminFilteredRecords = APP.adminRecords.filter(r => {
+        if (qTeacher && !r.teacherName.toLowerCase().includes(qTeacher) && !r.teacherKey.includes(qTeacher)) return false;
+        if (subject && r.subject !== subject) return false;
+        if (cls && r.classRoom !== cls) return false;
+        if (evaluator && r.evaluator !== evaluator) return false;
+        if (quality && r.quality !== quality) return false;
+        if (status === '2plus' && countByTeacher[r.teacherKey] < 2) return false;
+        if (status === '1only' && countByTeacher[r.teacherKey] !== 1) return false;
+        if (dFrom && r.date && r.date < dFrom) return false;
+        if (dTo && r.date && r.date > dTo) return false;
+        return true;
+      });
+
+      APP.adminPage = 1;
+      renderAdminKPIs();
+      renderAdminCharts();
+      renderAdminMasterTable();
+    }
+
+    function renderAdminKPIs() {
+      const recs = APP.adminFilteredRecords;
+      const teacherCounts = {};
+      recs.forEach(r => teacherCounts[r.teacherKey] = (teacherCounts[r.teacherKey] || 0) + 1);
+      const totalTeachers = Object.keys(teacherCounts).length;
+      const completed2 = Object.values(teacherCounts).filter(c => c >= 2).length;
+
+      const avgAll = recs.length ? recs.reduce((s, r) => s + (r.avgScore || 0), 0) / recs.length : 0;
+      const excCount = recs.filter(r => String(r.quality || '').includes('ممتاز')).length;
+      const excPct = recs.length ? Math.round((excCount / recs.length) * 100) : 0;
+
+      let minDomainIdx = 0, minDomainScore = 6;
+      [1, 2, 3, 4, 5, 6].forEach((d, idx) => {
+        const avg = recs.length ? recs.reduce((s, r) => s + (r.domainAverages[d] || 0), 0) / recs.length : 0;
+        if (avg < minDomainScore) { minDomainScore = avg; minDomainIdx = idx; }
+      });
+
+      document.getElementById('admKpiTeachers').textContent = totalTeachers;
+      document.getElementById('admKpiRoundsStatus').textContent = `ครบ 2 รอบ: ${completed2} คน | 1 รอบ: ${totalTeachers - completed2} คน`;
+      document.getElementById('admKpiTotalRecords').textContent = recs.length;
+      document.getElementById('admKpiAvg').textContent = avgAll.toFixed(2);
+      document.getElementById('admKpiWeakest').textContent = recs.length ? `ควรพัฒนาเพิ่ม: ${DOMAIN_LABELS[minDomainIdx]} (${minDomainScore.toFixed(2)})` : '-';
+      document.getElementById('admKpiExcellentPct').textContent = excPct;
+      document.getElementById('admKpiExcellentCount').textContent = `${excCount} จาก ${recs.length} ครั้ง`;
+      document.getElementById('filteredCount').textContent = recs.length;
+    }
+
+    function renderAdminCharts() {
+      const recs = APP.adminFilteredRecords;
+      const mode = document.getElementById('adminChartMode').value;
+
+      let labels = [], values = [];
+      if (mode === 'domains') {
+        labels = DOMAIN_LABELS;
+        values = [1, 2, 3, 4, 5, 6].map(d =>
+          recs.length ? +(recs.reduce((s, r) => s + (r.domainAverages[d] || 0), 0) / recs.length).toFixed(2) : 0
+        );
+      } else {
+        labels = APP.indicatorMeta.map(m => `${m.code} ${m.labelTh.substring(0, 18)}...`);
+        values = APP.indicatorMeta.map(m => {
+          const valid = recs.map(r => r.scores[m.code]).filter(v => typeof v === 'number');
+          return valid.length ? +(valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(2) : 0;
+        });
+      }
+
+      const barColors = values.map(v => v >= 4.5 ? '#065f46' : (v >= 3.8 ? '#0f766e' : '#c8a24b'));
+      if (APP.charts.adminBar) {
+        APP.charts.adminBar.data.labels = labels;
+        APP.charts.adminBar.data.datasets[0].data = values;
+        APP.charts.adminBar.data.datasets[0].backgroundColor = barColors;
+        APP.charts.adminBar.update('none');
+      } else {
+        const barCtx = document.getElementById('adminBarChart').getContext('2d');
+        APP.charts.adminBar = new Chart(barCtx, {
+          type: 'bar',
+          data: { labels, datasets: [{ label: 'คะแนนเฉลี่ย', data: values, backgroundColor: barColors, borderRadius: 6 }] },
+          options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { y: { min: 0, max: 5, ticks: { stepSize: 1 } } }, plugins: { legend: { display: false } } }
+        });
+      }
+
+      const qMap = {};
+      recs.forEach(r => { const q = r.quality || 'ไม่ระบุ'; qMap[q] = (qMap[q] || 0) + 1; });
+      if (APP.charts.adminQuality) {
+        APP.charts.adminQuality.data.labels = Object.keys(qMap);
+        APP.charts.adminQuality.data.datasets[0].data = Object.values(qMap);
+        APP.charts.adminQuality.update('none');
+      } else {
+        const qCtx = document.getElementById('adminQualityChart').getContext('2d');
+        APP.charts.adminQuality = new Chart(qCtx, {
+          type: 'doughnut',
+          data: { labels: Object.keys(qMap), datasets: [{ data: Object.values(qMap), backgroundColor: ['#065f46', '#0f766e', '#c8a24b', '#b91c1c', '#64748b'] }] },
+          options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom' } } }
+        });
+      }
+    }
+
+    function renderAdminMasterTable() {
+      const tbody = document.getElementById('adminMasterTableBody');
+      const total = APP.adminFilteredRecords.length;
+      const totalPages = Math.max(1, Math.ceil(total / APP.adminPageSize));
+      if (APP.adminPage > totalPages) APP.adminPage = totalPages;
+
+      const startIdx = (APP.adminPage - 1) * APP.adminPageSize;
+      const pageItems = APP.adminFilteredRecords.slice(startIdx, startIdx + APP.adminPageSize);
+
+      if (total === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>';
+      } else {
+        tbody.innerHTML = pageItems.map((r, idx) => {
+          const realIdx = startIdx + idx;
+          return `
+            <tr class="hover:bg-amber-50/40 transition">
+              <td class="py-2.5 px-3">
+                <div dir="auto" class="font-jawi text-lg font-bold text-emerald-950">${escapeHtml(r.teacherName)}</div>
+                <div class="text-xs text-slate-400">แท็บ: ${escapeHtml(r.sheetName)}</div>
+              </td>
+              <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-emerald-900">รอบ ${r.roundNumber}</span></td>
+              <td class="py-2.5 px-2 text-xs text-slate-600">${escapeHtml(r.date || '-')}</td>
+              <td class="py-2.5 px-2">
+                <span dir="auto" class="font-jawi text-base text-slate-800">${escapeHtml(r.subject || '-')}</span>
+                <span class="text-xs text-slate-500 block">ชั้น ${escapeHtml(r.classRoom || '-')} (คาบ ${escapeHtml(r.period || '-')})</span>
+              </td>
+              <td dir="auto" class="py-2.5 px-2 font-jawi text-base text-slate-700">${escapeHtml(r.evaluator || '-')}</td>
+              <td class="py-2.5 px-2 text-center">
+                <span class="font-bold text-emerald-800">${r.totalScore || 0}</span>
+                <span class="text-xs text-slate-500 block">(${(r.avgScore || 0).toFixed(2)})</span>
+              </td>
+              <td class="py-2.5 px-2 text-center">${getQualityBadge(r.quality)}</td>
+              <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
+                <button onclick="openTeacherFromAdmin(decodeURIComponent('${encodeURIComponent(r.teacherKey)}'), decodeURIComponent('${encodeURIComponent(r.teacherName)}'))" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold" title="ดูรายละเอียดรายบุคคล">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+                <button onclick="printAdminRow(${realIdx})" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-emerald-950 text-xs font-semibold" title="พิมพ์รายงาน A4">
+                  <i class="fa-solid fa-print"></i>
+                </button>
+              </td>
+            </tr>`;
+        }).join('');
+      }
+
+      document.getElementById('adminTablePagination').innerHTML = `
+        <div>แสดงลำดับที่ ${total === 0 ? 0 : startIdx + 1} - ${Math.min(startIdx + APP.adminPageSize, total)} จากทั้งหมด ${total} รายการ</div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="changeAdminPage(-1)" ${APP.adminPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border bg-white hover:bg-amber-50 disabled:opacity-40 font-semibold">ก่อนหน้า</button>
+          <span class="px-2 font-bold text-emerald-900">หน้า ${APP.adminPage} / ${totalPages}</span>
+          <button onclick="changeAdminPage(1)" ${APP.adminPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border bg-white hover:bg-amber-50 disabled:opacity-40 font-semibold">ถัดไป</button>
+        </div>`;
+    }
+
+    function changeAdminPage(delta) {
+      APP.adminPage += delta;
+      renderAdminMasterTable();
+    }
+
+    function openTeacherFromAdmin(teacherKey, teacherName) {
+      switchPortal('teacher');
+      selectTeacher(teacherKey, teacherName);
+    }
+
+    function printAdminRow(idx) {
+      const rec = APP.adminFilteredRecords[idx];
+      if (rec) printIndividualReport(rec);
+    }
+
+    function renderAuditSection() {
+      const audit = APP.adminAudit || { incomplete: [], duplicates: [], similarNames: [] };
+      const totalIssues = audit.incomplete.length + audit.duplicates.length + audit.similarNames.length;
+      const badge = document.getElementById('auditBadge');
+      if (totalIssues > 0) { badge.textContent = totalIssues; badge.classList.remove('hidden'); }
+      else badge.classList.add('hidden');
+
+      document.getElementById('auditSimilarList').innerHTML = audit.similarNames.length === 0
+        ? '<p class="text-xs text-emerald-700 bg-emerald-50 p-3 rounded-lg">ไม่พบชื่อครูที่สะกดคล้ายกัน</p>'
+        : audit.similarNames.map(s => `
+          <div class="p-3 rounded-xl border border-amber-200 bg-amber-50/60 flex items-center justify-between gap-2">
+            <div class="text-sm">
+              <span class="font-jawi text-lg font-bold text-slate-800">${escapeHtml(s.nameA)}</span>
+              <span class="mx-2 text-slate-400">↔</span>
+              <span class="font-jawi text-lg font-bold text-slate-800">${escapeHtml(s.nameB)}</span>
+              <p class="text-xs text-amber-700">${escapeHtml(s.reason)}</p>
+            </div>
+            <button onclick="prefillMapping(decodeURIComponent('${encodeURIComponent(s.rawB)}'), decodeURIComponent('${encodeURIComponent(s.nameA)}'))" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0">รวมชื่อ</button>
+          </div>`).join('');
+
+      const entries = Object.entries(APP.nameMappings || {});
+      document.getElementById('activeMappingsList').innerHTML = entries.length === 0
+        ? '<p class="text-xs text-slate-400">ยังไม่มีรายการรวมชื่อครู</p>'
+        : entries.map(([raw, canon]) => `
+          <div class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded-lg border text-xs">
+            <span><strong class="font-jawi text-base">${escapeHtml(raw)}</strong> → <strong class="font-jawi text-base text-emerald-800">${escapeHtml(canon)}</strong></span>
+            <button onclick="handleDeleteMapping(decodeURIComponent('${encodeURIComponent(raw)}'))" class="text-rose-600 hover:text-rose-800"><i class="fa-solid fa-trash"></i></button>
+          </div>`).join('');
+
+      document.getElementById('auditDuplicateList').innerHTML = audit.duplicates.length === 0
+        ? '<p class="text-xs text-emerald-700 bg-emerald-50 p-3 rounded-lg">ไม่พบแท็บที่มีข้อมูลซ้ำกัน</p>'
+        : audit.duplicates.map(d => `
+          <div class="p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs space-y-1">
+            <p class="font-bold text-rose-800"><span class="font-jawi text-base">${escapeHtml(d.teacherName)}</span> (วันที่ ${escapeHtml(d.date)} | คะแนน ${d.totalScore})</p>
+            <p class="text-slate-600">แท็บที่ซ้ำ: <strong>${escapeHtml(d.sheets.join(' , '))}</strong></p>
+          </div>`).join('');
+
+      document.getElementById('auditIncompleteList').innerHTML = audit.incomplete.length === 0
+        ? '<p class="text-xs text-emerald-700 bg-emerald-50 p-3 rounded-lg">ข้อมูลครบถ้วนทุกแท็บ</p>'
+        : audit.incomplete.map(item => `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+            <p class="font-bold text-slate-800">แท็บ: ${escapeHtml(item.sheetName)}</p>
+            <p class="text-rose-600">ขาดข้อมูล: ${escapeHtml(item.missing.join(', '))}</p>
+          </div>`).join('');
+    }
+
+    function prefillMapping(raw, canon) {
+      document.getElementById('mapRawInput').value = raw;
+      document.getElementById('mapCanonicalInput').value = canon;
+      document.getElementById('mapCanonicalInput').focus();
+    }
+
+    async function handleSaveNameMapping() {
+      const rawName = document.getElementById('mapRawInput').value.trim();
+      const canonicalName = document.getElementById('mapCanonicalInput').value.trim();
+      if (!rawName || !canonicalName) return showToast('กรุณากรอกทั้งชื่อเดิมและชื่อมาตรฐาน', 'error');
+      showLoading('กำลังบันทึกการรวมชื่อ...');
+      try {
+        const data = await callApi('saveNameMapping', { token: APP.adminToken, rawName, canonicalName });
+        hydrateAdminData(data);
+        document.getElementById('mapRawInput').value = '';
+        document.getElementById('mapCanonicalInput').value = '';
+        showToast('รวมชื่อครูเรียบร้อยแล้ว', 'success');
+      } catch (err) {
+        showToast('บันทึกไม่สำเร็จ: ' + err.message, 'error');
+      } finally { hideLoading(); }
+    }
+
+    async function handleDeleteMapping(rawName) {
+      showLoading('กำลังลบการรวมชื่อ...');
+      try {
+        const data = await callApi('deleteNameMapping', { token: APP.adminToken, rawName });
+        hydrateAdminData(data);
+        showToast('ลบรายการรวมชื่อแล้ว', 'info');
+      } catch (err) {
+        showToast('ลบไม่สำเร็จ: ' + err.message, 'error');
+      } finally { hideLoading(); }
+    }
+
+    function populateSettingsForm() {
+      const s = APP.settings;
+      document.getElementById('setSchoolName').value = s.schoolName || '';
+      document.getElementById('setHeadAcademic').value = s.headAcademicName || '';
+      document.getElementById('setHeadCommittee').value = s.headCommitteeName || '';
+      document.getElementById('setRequirePin').checked = !!s.requireTeacherPin;
+      const th = s.qualityThresholds || {};
+      document.getElementById('setThExc').value = th.excellent ?? 4.5;
+      document.getElementById('setThVGood').value = th.veryGood ?? 3.5;
+      document.getElementById('setThGood').value = th.good ?? 2.5;
+      document.getElementById('setThFair').value = th.fair ?? 1.5;
+    }
+
+    async function handleSaveSettings() {
+      const newSettings = {
+        schoolName: document.getElementById('setSchoolName').value.trim(),
+        headAcademicName: document.getElementById('setHeadAcademic').value.trim(),
+        headCommitteeName: document.getElementById('setHeadCommittee').value.trim(),
+        requireTeacherPin: document.getElementById('setRequirePin').checked,
+        qualityThresholds: {
+          excellent: parseFloat(document.getElementById('setThExc').value) || 4.5,
+          veryGood: parseFloat(document.getElementById('setThVGood').value) || 3.5,
+          good: parseFloat(document.getElementById('setThGood').value) || 2.5,
+          fair: parseFloat(document.getElementById('setThFair').value) || 1.5
+        }
+      };
+      showLoading('กำลังบันทึกการตั้งค่า...');
+      try {
+        const res = await callApi('saveSystemSettings', { token: APP.adminToken, newSettings });
+        APP.settings = res.settings;
+        document.getElementById('headerSchoolName').textContent = APP.settings.schoolName;
+        showToast('บันทึกการตั้งค่าระบบเรียบร้อยแล้ว', 'success');
+      } catch (err) {
+        showToast('บันทึกการตั้งค่าล้มเหลว: ' + err.message, 'error');
+      } finally { hideLoading(); }
+    }
+
+    async function handleChangeAdminPassword() {
+      const oldPassword = document.getElementById('chgOldPass').value;
+      const newPassword = document.getElementById('chgNewPass').value;
+      showLoading('กำลังเปลี่ยนรหัสผ่าน...');
+      try {
+        const res = await callApi('changeAdminPassword', { token: APP.adminToken, oldPassword, newPassword });
+        showToast(res.message, res.success ? 'success' : 'error');
+        if (res.success) { document.getElementById('chgOldPass').value = ''; document.getElementById('chgNewPass').value = ''; }
+      } catch (err) {
+        showToast('เปลี่ยนรหัสผ่านไม่สำเร็จ: ' + err.message, 'error');
+      } finally { hideLoading(); }
+    }
+
+    function renderTeacherPinTable() {
+      const q = (document.getElementById('pinSearchInput').value || '').trim().toLowerCase();
+      const tMap = {};
+      APP.adminRecords.forEach(r => { if (!tMap[r.teacherKey]) tMap[r.teacherKey] = r.teacherName; });
+      const list = Object.entries(tMap).filter(([k, name]) => !q || name.toLowerCase().includes(q) || k.includes(q)).sort((a, b) => a[1].localeCompare(b[1]));
+
+      document.getElementById('teacherPinTableBody').innerHTML = list.map(([key, name]) => {
+        const curPin = APP.teacherPins[key] || '';
+        const safeId = 'pin_' + btoa(unescape(encodeURIComponent(key))).replace(/[^a-zA-Z0-9]/g, '');
+        return `
+          <tr>
+            <td dir="auto" class="py-2 px-3 font-jawi text-lg">${escapeHtml(name)}</td>
+            <td class="py-2 px-3 text-center"><input id="${safeId}" type="text" value="${escapeHtml(curPin)}" placeholder="1234" class="w-24 px-2 py-1 border rounded-lg text-center text-sm"></td>
+            <td class="py-2 px-3 text-center"><button onclick="handleSaveTeacherPin(decodeURIComponent('${encodeURIComponent(key)}'), '${safeId}')" class="px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs">บันทึก</button></td>
+          </tr>`;
+      }).join('');
+    }
+
+    async function handleSaveTeacherPin(teacherKey, inputId) {
+      const pin = document.getElementById(inputId).value.trim();
+      showLoading('กำลังบันทึกรหัส PIN...');
+      try {
+        const res = await callApi('saveTeacherPin', { token: APP.adminToken, teacherKey, pin });
+        APP.teacherPins = res.teacherPins;
+        showToast('บันทึกรหัส PIN เรียบร้อยแล้ว', 'success');
+      } catch (err) {
+        showToast('บันทึก PIN ไม่สำเร็จ: ' + err.message, 'error');
+      } finally { hideLoading(); }
+    }
+
+    function exportFilteredCSV() {
+      const recs = APP.adminFilteredRecords;
+      if (!recs.length) return showToast('ไม่มีข้อมูลสำหรับส่งออก', 'error');
+
+      const headers = ['ชื่อแท็บ', 'ชื่อครู', 'รอบที่', 'วันที่นิเทศ', 'ชั้นเรียน', 'รายวิชา', 'คาบที่', 'ผู้นิเทศ', '1.1', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '4.1', '5.1', '6.1', 'คะแนนรวม', 'คะแนนเฉลี่ย', 'ระดับคุณภาพ', 'ข้อเสนอแนะ'];
+      const csvCell = (val) => '"' + String(val ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' | ') + '"';
+      const lines = [headers.map(csvCell).join(',')];
+
+      recs.forEach(r => {
+        lines.push([
+          r.sheetName, r.teacherName, r.roundNumber, r.date, r.classRoom, r.subject, r.period, r.evaluator,
+          ...APP.indicatorMeta.map(m => r.scores[m.code] ?? ''),
+          r.totalScore, r.avgScore, r.quality, r.feedback
+        ].map(csvCell).join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `รายงานสรุปผลนิเทศ_2569_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว', 'success');
+    }
+  </script>
+</body>
+</html>
